@@ -7,7 +7,10 @@
                 <p class="display-6">{{ env("APP_NAME") }}</p>
             </div>
             <div class="col d-flex justify-content-end align-items-center gap-5 p-3">
-                <span>Usuário: <strong class="text-info">[usuário]</strong></span>
+                <span>Usuário:
+                    <strong class="text-info">{{ Auth::user()->name }}</strong>
+                    <span class="ms-3 opacity-50">{{ Auth::user()->email }}</span>
+                </span>
                 <form action="{{ route("logout") }}" method="POST">
                     @csrf
 
@@ -23,6 +26,9 @@
 
                 <span class="display-3">PÁGINA INICIAL</span>
 
+                <hr>
+
+                <a href="{{ route("contacts") }}">VER A PÁGINA DE CONTACTOS</a>
             </div>
         </div>
     </div>
